@@ -26,7 +26,8 @@ single `app` resource, told how to start:
 ```bash
 om hello create \
   --kw app#1.type=simple \
-  --kw 'app#1.start=/usr/bin/python3 -m http.server 8099'
+  --kw app#1.user=nobody \
+  --kw 'app#1.start=/usr/bin/python3 -m http.server 8099 --bind 127.0.0.1 --directory /tmp'
 ```
 
 </div>
@@ -37,7 +38,7 @@ Creating an object through the api is posting its configuration file:
 ```bash
 curl -s -X POST -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/octet-stream" \
-  --data-binary $'[app#1]\ntype = simple\nstart = /usr/bin/python3 -m http.server 8099\n' \
+  --data-binary $'[app#1]\ntype = simple\nuser = nobody\nstart = /usr/bin/python3 -m http.server 8099 --bind 127.0.0.1 --directory /tmp\n' \
   "https://<node>:1215/api/object/path/root/svc/hello/config/file"
 ```
 
@@ -70,10 +71,17 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 
     [app#1]
     type = simple
-    start = /usr/bin/python3 -m http.server 8099
+    user = nobody
+    start = /usr/bin/python3 -m http.server 8099 --bind 127.0.0.1 --directory /tmp
 
 `[app#1]` is a resource. `app` is its driver group, `1` its index, and
 `type = simple` picks the driver that supervises a long-running process.
+
+The web server is kept harmless: `--bind 127.0.0.1` has it answer the node
+alone, where it would listen on every address of the node, `--directory /tmp`
+names what it serves, where it would serve the directory it is started from,
+and `user = nobody` runs it without the rights of root, where it would read
+every file.
 
 ## Start it
 
@@ -99,7 +107,7 @@ cli prints the run as it happens.
 </div>
 
     INF hello: >>> do start [om hello instance start] (origin user, sid 7b9772c8)
-    INF hello: app#1: run: om exec --pg /opensvc.slice/... -- /usr/bin/python3 -m http.server 8099
+    INF hello: app#1: run: om exec --pg /opensvc.slice/... --user nobody --group 65534 -- /usr/bin/python3 -m http.server 8099 --bind 127.0.0.1 --directory /tmp
     INF hello: <<< done start in 98.079925ms, instance status is now up
 
 The agent tells you what it ran and what the instance status became.
@@ -107,7 +115,7 @@ The agent tells you what it ran and what the instance status became.
 ## Prove it
 
 ```bash
-curl -o /dev/null -w "%{http_code}\n" http://localhost:8099/
+curl -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8099/
 ```
 
     200
@@ -172,11 +180,11 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 The port is closed and the status agrees:
 
 ```bash
-curl --max-time 3 http://localhost:8099/
+curl --max-time 3 http://127.0.0.1:8099/
 om hello instance status
 ```
 
-    curl: (7) Failed to connect to localhost port 8099: Connection refused
+    curl: (7) Failed to connect to 127.0.0.1 port 8099: Connection refused
 
     hello
     └ instances
