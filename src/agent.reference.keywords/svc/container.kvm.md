@@ -390,6 +390,11 @@ The name of the operating system in the virtual machine.
 
 Set the container hostname. If not set, the container `name` is used.
 
+Labels of letters, digits, hyphens and underscores, separated by dots, of 63
+characters at most each: the cluster nameservers publish the hostname in the
+name of the address of the container, and a name of another form would let it
+carry another record.
+
 
 ## Keyword `image`
 
@@ -879,6 +884,8 @@ network, the address follows the guest, which is told it by cloud-init at its
 first boot, so a lan needs the `image` keyword.
 
 A guest on an om network can not be moved live.
+
+Needs a `virt-install` with the `--xml` option, 3.0 or later, which gives the guest the taps om filters.
 
 
 ## Keyword `network_filter`

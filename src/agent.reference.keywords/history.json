@@ -1047,14 +1047,38 @@
    "until": null
   },
   "cluster/cluster.dns": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "b62c0f36efb2a033"
+    "textSum": "4b61a3870a732f8d"
    },
    "since": "v3.0.0-rc36",
+   "until": null
+  },
+  "cluster/cluster.dns_contact": {
+   "changes": {},
+   "properties": {
+    "inherit": "leaf2head",
+    "textSum": "6cb183407463f08f"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "cluster/cluster.dns_expire": {
+   "changes": {},
+   "properties": {
+    "converter": "duration",
+    "default": "1h",
+    "inherit": "leaf2head",
+    "textSum": "2bb5215367c8f833"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "cluster/cluster.dns_reverse": {
@@ -1066,6 +1090,15 @@
     "textSum": "de8eefd4092f052e"
    },
    "since": "v3.0.0-rc49",
+   "until": null
+  },
+  "cluster/cluster.dns_zone": {
+   "changes": {},
+   "properties": {
+    "inherit": "leaf2head",
+    "textSum": "89ad5f59560b31ac"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "cluster/cluster.drpnodes": {
@@ -1681,24 +1714,83 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
-  "cluster/listener.dns_sock_gid": {
+  "cluster/listener.dns_addr": {
    "changes": {},
    "properties": {
+    "default": "127.0.0.1",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "2fbad59682a5bbe7"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "cluster/listener.dns_notify_port": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
+    "default": "53",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "27f6ff81be336b1d"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "cluster/listener.dns_port": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
     "default": "953",
     "inherit": "leaf2head",
-    "textSum": "4f66d90610c816c8"
+    "scopable": true,
+    "textSum": "746a134a40a5540b"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "cluster/listener.dns_sock_gid": {
+   "changes": {
+    "v3.0.0-rc76": [
+     "default: 953 -> unset",
+     "deprecated: unset -> v3.0.0-rc76",
+     "description rewritten"
+    ]
+   },
+   "properties": {
+    "deprecated": "v3.0.0-rc76",
+    "inherit": "leaf2head",
+    "textSum": "276ca97fae60a8a7"
    },
    "since": "v3.0.0-rc36",
    "until": null
   },
   "cluster/listener.dns_sock_uid": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "default: 953 -> unset",
+     "deprecated: unset -> v3.0.0-rc76",
+     "description rewritten"
+    ]
+   },
    "properties": {
-    "default": "953",
+    "deprecated": "v3.0.0-rc76",
     "inherit": "leaf2head",
-    "textSum": "37a07e8d69169fb1"
+    "textSum": "cb0f296cebdc1869"
    },
    "since": "v3.0.0-rc36",
+   "until": null
+  },
+  "cluster/listener.dns_uid": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
+    "default": "64953",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "700ff2300a8714f5"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "cluster/listener.openid_client_id": {
@@ -1831,12 +1923,16 @@
    "until": null
   },
   "cluster/listener.tls_secs": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "since": "v3.0.0-rc44",
-    "textSum": "9a9a81bfdec8f11c"
+    "textSum": "3b4ee4c0ca82ba36"
    },
    "since": "v3.0.0-rc45",
    "until": null
@@ -5178,14 +5274,38 @@
    "until": null
   },
   "node/cluster.dns": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "b62c0f36efb2a033"
+    "textSum": "4b61a3870a732f8d"
    },
    "since": "v3.0.0-rc36",
+   "until": null
+  },
+  "node/cluster.dns_contact": {
+   "changes": {},
+   "properties": {
+    "inherit": "leaf2head",
+    "textSum": "6cb183407463f08f"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "node/cluster.dns_expire": {
+   "changes": {},
+   "properties": {
+    "converter": "duration",
+    "default": "1h",
+    "inherit": "leaf2head",
+    "textSum": "2bb5215367c8f833"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "node/cluster.dns_reverse": {
@@ -5197,6 +5317,15 @@
     "textSum": "de8eefd4092f052e"
    },
    "since": "v3.0.0-rc49",
+   "until": null
+  },
+  "node/cluster.dns_zone": {
+   "changes": {},
+   "properties": {
+    "inherit": "leaf2head",
+    "textSum": "89ad5f59560b31ac"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "node/cluster.drpnodes": {
@@ -5812,24 +5941,83 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
-  "node/listener.dns_sock_gid": {
+  "node/listener.dns_addr": {
    "changes": {},
    "properties": {
+    "default": "127.0.0.1",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "2fbad59682a5bbe7"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "node/listener.dns_notify_port": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
+    "default": "53",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "27f6ff81be336b1d"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "node/listener.dns_port": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
     "default": "953",
     "inherit": "leaf2head",
-    "textSum": "4f66d90610c816c8"
+    "scopable": true,
+    "textSum": "746a134a40a5540b"
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "node/listener.dns_sock_gid": {
+   "changes": {
+    "v3.0.0-rc76": [
+     "default: 953 -> unset",
+     "deprecated: unset -> v3.0.0-rc76",
+     "description rewritten"
+    ]
+   },
+   "properties": {
+    "deprecated": "v3.0.0-rc76",
+    "inherit": "leaf2head",
+    "textSum": "276ca97fae60a8a7"
    },
    "since": "v3.0.0-rc36",
    "until": null
   },
   "node/listener.dns_sock_uid": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "default: 953 -> unset",
+     "deprecated: unset -> v3.0.0-rc76",
+     "description rewritten"
+    ]
+   },
    "properties": {
-    "default": "953",
+    "deprecated": "v3.0.0-rc76",
     "inherit": "leaf2head",
-    "textSum": "37a07e8d69169fb1"
+    "textSum": "cb0f296cebdc1869"
    },
    "since": "v3.0.0-rc36",
+   "until": null
+  },
+  "node/listener.dns_uid": {
+   "changes": {},
+   "properties": {
+    "converter": "int",
+    "default": "64953",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "textSum": "700ff2300a8714f5"
+   },
+   "since": "v3.0.0-rc76",
    "until": null
   },
   "node/listener.openid_client_id": {
@@ -5962,12 +6150,16 @@
    "until": null
   },
   "node/listener.tls_secs": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "since": "v3.0.0-rc44",
-    "textSum": "9a9a81bfdec8f11c"
+    "textSum": "3b4ee4c0ca82ba36"
    },
    "since": "v3.0.0-rc45",
    "until": null
@@ -8667,12 +8859,16 @@
    "until": null
   },
   "sec/DEFAULT.alt_names": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "ae7fe60a56e8d8cd"
+    "textSum": "d1ae74b14297e990"
    },
    "since": "v3.0.0-rc36",
    "until": null
@@ -11979,6 +12175,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/container.docker.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/container.docker.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/container.docker.command": {
    "changes": {},
    "properties": {
@@ -12092,12 +12318,16 @@
    "until": null
   },
   "svc/container.docker.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "a45981b34475e488",
+    "textSum": "3d5e6d4111f24a5a",
     "types": [
      "docker"
     ]
@@ -12178,11 +12408,15 @@
    "until": null
   },
   "svc/container.docker.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "df6d5b2dce81844c",
     "types": [
      "docker"
     ]
@@ -12704,12 +12938,16 @@
    "until": null
   },
   "svc/container.docker.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "docker"
     ]
@@ -12939,13 +13177,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "docker"
     ]
@@ -13439,11 +13680,15 @@
    "until": null
   },
   "svc/container.kvm.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "73919acd6b0b2fdd",
+    "textSum": "2330d59b8c272e9d",
     "types": [
      "kvm"
     ]
@@ -13537,11 +13782,15 @@
    "until": null
   },
   "svc/container.kvm.network": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
-    "textSum": "9361b375c0692fe6",
+    "textSum": "a854bc30fb2aaabe",
     "types": [
      "kvm"
     ]
@@ -14323,11 +14572,15 @@
    "until": null
   },
   "svc/container.lxc.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "73919acd6b0b2fdd",
+    "textSum": "2330d59b8c272e9d",
     "types": [
      "lxc"
     ]
@@ -14933,6 +15186,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/container.oci.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/container.oci.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/container.oci.command": {
    "changes": {},
    "properties": {
@@ -15046,12 +15329,16 @@
    "until": null
   },
   "svc/container.oci.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "a45981b34475e488",
+    "textSum": "3d5e6d4111f24a5a",
     "types": [
      "oci"
     ]
@@ -15132,11 +15419,15 @@
    "until": null
   },
   "svc/container.oci.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "df6d5b2dce81844c",
     "types": [
      "oci"
     ]
@@ -15658,12 +15949,16 @@
    "until": null
   },
   "svc/container.oci.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "oci"
     ]
@@ -15921,13 +16216,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "oci"
     ]
@@ -16334,6 +16632,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/container.podman.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/container.podman.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/container.podman.command": {
    "changes": {},
    "properties": {
@@ -16447,12 +16775,16 @@
    "until": null
   },
   "svc/container.podman.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "a45981b34475e488",
+    "textSum": "3d5e6d4111f24a5a",
     "types": [
      "podman"
     ]
@@ -16533,11 +16865,15 @@
    "until": null
   },
   "svc/container.podman.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "df6d5b2dce81844c",
     "types": [
      "podman"
     ]
@@ -17059,12 +17395,16 @@
    "until": null
   },
   "svc/container.podman.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "podman"
     ]
@@ -17322,13 +17662,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "podman"
     ]
@@ -17783,11 +18126,15 @@
    "until": null
   },
   "svc/container.vbox.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "73919acd6b0b2fdd",
+    "textSum": "2330d59b8c272e9d",
     "types": [
      "vbox"
     ]
@@ -67372,12 +67719,15 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "8b40f19f541bcfde",
+    "textSum": "4a4ebd10145e853f",
     "types": [
      "cni"
     ]
@@ -67994,12 +68344,15 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "8b40f19f541bcfde",
+    "textSum": "4a4ebd10145e853f",
     "types": [
      "docker"
     ]
@@ -69372,12 +69725,15 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "8b40f19f541bcfde",
+    "textSum": "4a4ebd10145e853f",
     "types": [
      "netns"
     ]
@@ -75743,13 +76099,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "acme"
     ]
@@ -76239,6 +76598,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/task.docker.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/task.docker.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/task.docker.check": {
    "changes": {},
    "properties": {
@@ -76368,12 +76757,16 @@
    "until": null
   },
   "svc/task.docker.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "docker"
     ]
@@ -76454,11 +76847,15 @@
    "until": null
   },
   "svc/task.docker.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "docker"
     ]
@@ -76830,13 +77227,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "docker"
     ]
@@ -77024,12 +77424,16 @@
    "until": null
   },
   "svc/task.docker.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "docker"
     ]
@@ -77162,13 +77566,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "docker"
     ]
@@ -77991,13 +78398,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "host"
     ]
@@ -78543,6 +78953,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/task.oci.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/task.oci.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/task.oci.check": {
    "changes": {},
    "properties": {
@@ -78672,12 +79112,16 @@
    "until": null
   },
   "svc/task.oci.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "oci"
     ]
@@ -78758,11 +79202,15 @@
    "until": null
   },
   "svc/task.oci.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "oci"
     ]
@@ -79134,13 +79582,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "oci"
     ]
@@ -79328,12 +79779,16 @@
    "until": null
   },
   "svc/task.oci.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "oci"
     ]
@@ -79494,13 +79949,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "oci"
     ]
@@ -79907,6 +80365,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "svc/task.podman.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "svc/task.podman.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "svc/task.podman.check": {
    "changes": {},
    "properties": {
@@ -80036,12 +80524,16 @@
    "until": null
   },
   "svc/task.podman.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "podman"
     ]
@@ -80122,11 +80614,15 @@
    "until": null
   },
   "svc/task.podman.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "podman"
     ]
@@ -80498,13 +80994,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "podman"
     ]
@@ -80692,12 +81191,16 @@
    "until": null
   },
   "svc/task.podman.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "podman"
     ]
@@ -80858,13 +81361,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "podman"
     ]
@@ -81941,12 +82447,16 @@
    "until": null
   },
   "usr/DEFAULT.alt_names": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "ae7fe60a56e8d8cd"
+    "textSum": "d1ae74b14297e990"
    },
    "since": "v3.0.0-rc36",
    "until": null
@@ -136670,6 +137180,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "vol/task.docker.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "vol/task.docker.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "docker"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "vol/task.docker.check": {
    "changes": {},
    "properties": {
@@ -136799,12 +137339,16 @@
    "until": null
   },
   "vol/task.docker.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "docker"
     ]
@@ -136885,11 +137429,15 @@
    "until": null
   },
   "vol/task.docker.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "docker"
     ]
@@ -137261,13 +137809,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "docker"
     ]
@@ -137455,12 +138006,16 @@
    "until": null
   },
   "vol/task.docker.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "docker"
     ]
@@ -137593,13 +138148,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "docker"
     ]
@@ -138422,13 +138980,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "host"
     ]
@@ -138974,6 +139535,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "vol/task.oci.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "vol/task.oci.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "oci"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "vol/task.oci.check": {
    "changes": {},
    "properties": {
@@ -139103,12 +139694,16 @@
    "until": null
   },
   "vol/task.oci.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "oci"
     ]
@@ -139189,11 +139784,15 @@
    "until": null
   },
   "vol/task.oci.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "oci"
     ]
@@ -139565,13 +140164,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "oci"
     ]
@@ -139759,12 +140361,16 @@
    "until": null
   },
   "vol/task.oci.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "oci"
     ]
@@ -139925,13 +140531,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "oci"
     ]
@@ -140338,6 +140947,36 @@
    "since": "v3.0.0-rc36",
    "until": null
   },
+  "vol/task.podman.cap_add": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "c1e8d102834407c0",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
+  "vol/task.podman.cap_drop": {
+   "changes": {},
+   "properties": {
+    "converter": "list",
+    "inherit": "leaf2head",
+    "scopable": true,
+    "since": "v3.0.0-rc76",
+    "textSum": "61e3e6d49391e5c2",
+    "types": [
+     "podman"
+    ]
+   },
+   "since": "v3.0.0-rc76",
+   "until": null
+  },
   "vol/task.podman.check": {
    "changes": {},
    "properties": {
@@ -140467,12 +141106,16 @@
    "until": null
   },
   "vol/task.podman.dns_search": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "c855e8a35a9666df",
+    "textSum": "2309050333398060",
     "types": [
      "podman"
     ]
@@ -140553,11 +141196,15 @@
    "until": null
   },
   "vol/task.podman.hostname": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d47e7513e559207b",
+    "textSum": "be33492dfd1928f8",
     "types": [
      "podman"
     ]
@@ -140929,13 +141576,16 @@
    "changes": {
     "v3.0.0-rc49": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "list",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "d82951a1eacd1ca8",
+    "textSum": "254e82e7151d65d8",
     "types": [
      "podman"
     ]
@@ -141123,12 +141773,16 @@
    "until": null
   },
   "vol/task.podman.privileged": {
-   "changes": {},
+   "changes": {
+    "v3.0.0-rc76": [
+     "description rewritten"
+    ]
+   },
    "properties": {
     "converter": "bool",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "7e0a409a0b011abf",
+    "textSum": "5844b14aee6cf2cc",
     "types": [
      "podman"
     ]
@@ -141289,13 +141943,16 @@
    "changes": {
     "v3.0.0-rc73": [
      "description rewritten"
+    ],
+    "v3.0.0-rc76": [
+     "description rewritten"
     ]
    },
    "properties": {
     "converter": "shlex",
     "inherit": "leaf2head",
     "scopable": true,
-    "textSum": "3b35fca2fa569710",
+    "textSum": "08c3258799181b8d",
     "types": [
      "podman"
     ]
@@ -142402,6 +143059,7 @@
   "v3.0.0-rc71",
   "v3.0.0-rc72",
   "v3.0.0-rc73",
-  "v3.0.0-rc75"
+  "v3.0.0-rc75",
+  "v3.0.0-rc76"
  ]
 }

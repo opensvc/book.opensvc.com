@@ -22,6 +22,8 @@
 - blocking_pre_run
 - blocking_pre_stop
 - blocking_pre_unprovision
+- cap_add
+- cap_drop
 - check
 - command
 - comment
@@ -233,6 +235,70 @@ Errors interrupt the action.
 A command or script to execute before the resource `unprovision` action.
 
 Errors interrupt the action.
+
+
+## Keyword `cap_add`
+
+	required:    false
+	scopable:    true
+	group:       isolation
+	since:       v3.0.0-rc76
+	convert:     list
+	rbac:        Adding capabilities to a container requires the root grant.
+
+**Example:**
+
+	cap_add=NET_BIND_SERVICE
+
+**Description:**
+
+The Linux capabilities to add to those the engine gives the container, as
+`--cap-add`: names as `NET_BIND_SERVICE`, in any case, with or without the
+`CAP_` prefix, or `ALL`. A name of no capability is refused by the
+validation.
+
+With `cap_drop = ALL`, the container holds the capabilities listed here and
+no other, whatever the default set of the engine: docker gives 14, podman 11,
+without `NET_RAW`, `MKNOD` and `AUDIT_WRITE`.
+
+For a `user` other than root, docker leaves an added capability in the
+bounding set only: the process gets it from a file capability of its binary,
+and the kernel refuses to execute a binary whose file capability is out of
+the bounding set. podman gives it to the process too, as an ambient
+capability.
+
+Added to the `--cap-add` of `run_args`. A capability also dropped, by
+`cap_drop` or the `run_args`, and either keyword on a `privileged` container,
+which the engine gives every capability, are refused as the container
+starts.
+
+
+## Keyword `cap_drop`
+
+	required:    false
+	scopable:    true
+	group:       isolation
+	since:       v3.0.0-rc76
+	convert:     list
+	rbac:        Any user may add a capability to it, and taking one out of it requires the root grant.
+
+**Example:**
+
+	cap_drop=ALL
+
+**Description:**
+
+The Linux capabilities to take from those the engine gives the container, as
+`--cap-drop`: names as `NET_RAW`, in any case, with or without the `CAP_`
+prefix, or `ALL`, the container then holding the capabilities of `cap_add`
+alone. A name of no capability is refused by the validation.
+
+A process of the container can not gain a dropped capability, by a setuid
+root program or a file capability included.
+
+Added to the `--cap-drop` of `run_args`: a drop written there is not lifted
+by this keyword. Refused as the container starts on a `privileged` one,
+which the engine gives every capability.
 
 
 ## Keyword `check`
@@ -450,8 +516,10 @@ named in a warning at start.
 
 The whitespace-separated list of DNS domains to search for shortname lookups.
 
-If empty or not set, the list will be `<name>.<namespace>.svc.<clustername>
- <namespace>.svc.<clustername> svc.<clustername>`.
+If empty or not set, the list will be `<name>.<namespace>.svc.<zone>
+ <namespace>.svc.<zone> svc.<zone>`.
+
+`<zone>` is `cluster.dns_zone`, else the cluster name.
 
 
 ## Keyword `encap`
@@ -580,6 +648,9 @@ The name of the operating system in the virtual machine.
 **Description:**
 
 Set the container hostname. If not set, a unique id is used.
+
+Labels of letters, digits, hyphens and underscores, separated by dots, of 63
+characters at most each.
 
 
 ## Keyword `image`
@@ -1443,6 +1514,9 @@ The kinds are:
   Its fields are `node`, `path` and `rid`, the resource, and the events of the
   other objects are not the task's.
 
+* `ClusterConfigUpdated`: the cluster configuration of the node changed, as
+  its networks or its dns settings. It has no field to filter on.
+
 * `NetworkPeersUpdated`: a node joined or left a network, the address of a
   node changed, or the tunnel to it. Its fields are `node` and `name`, the
   network.
@@ -1458,6 +1532,14 @@ A task installing again the files rendered from the networks with
     type = host
     install = fs#1
     on = NetworkPeersUpdated
+
+A task installing again the files rendered from the cluster configuration,
+as the networks and the dns settings a nameserver reads, has them follow it:
+
+    [task#refresh]
+    type = host
+    install = fs#1
+    on = ClusterConfigUpdated
 
 
 ## Keyword `on_error`
@@ -2001,6 +2083,10 @@ Errors do not interrupt the action.
 
 Give extended privileges to the container.
 
+The engine gives a privileged container every capability, whatever the
+`--cap-add` and `--cap-drop` options: `cap_add` and `cap_drop` are refused
+with it.
+
 
 ## Keyword `provision`
 
@@ -2219,6 +2305,9 @@ restart policy, and restarts the containers.
 A `--cgroup-parent` or a `--cgroups` option is refused with it too: the
 engine would place the container out of the slice om sets the network filter
 on. om places the container in the slice of its process group.
+
+The `--cap-add` and `--cap-drop` options are kept with the `cap_add` and
+`cap_drop` keywords, which add to them.
 
 
 ## Keyword `run_requires`

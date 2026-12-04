@@ -6,8 +6,12 @@
 - addr
 - comment
 - crl
+- dns_addr
+- dns_notify_port
+- dns_port
 - dns_sock_gid
 - dns_sock_uid
+- dns_uid
 - openid_client_id
 - openid_issuer
 - port
@@ -95,16 +99,94 @@ The URL serving the certificate revocation list.
 The default points to the path of the cluster CA CRL in `{var}/certs/ca_crl`.
 
 
+## Keyword `dns_addr`
+
+	required:    false
+	scopable:    true
+	group:       dns
+	default:     127.0.0.1
+
+**Description:**
+
+The address the daemon serves the cluster zones on, to the nameserver of the
+node: it answers the SOA queries and the zone transfers of the cluster zone
+and of the reverse zones of the cluster networks, and refuses any other
+query.
+
+The nameserver of the node, as the Unbound of the DNS template v4, transfers
+the zones from there, and keeps answering from its copy while the daemon is
+down. The default, the loopback, keeps the zones on the node: the transfers
+are not signed. A link-local IPv6 address, or one with a zone, is refused:
+the daemon could not tell the user of its clients.
+
+The `{dnsaddr}` reference gives it to the templates, as the DNS template v4
+reads it to name the primary of its zones.
+
+
+## Keyword `dns_notify_port`
+
+	required:    false
+	scopable:    true
+	group:       dns
+	default:     53
+	convert:     int
+
+**Description:**
+
+The port the nameserver of the node listens on, at the addresses of
+`cluster.dns` an interface of the node holds, which the daemon notifies of
+each change of a zone, for it to transfer the zone at once rather than at
+its next refresh.
+
+The `{dnsnotifyport}` reference gives it to the templates, as the DNS
+template v4 reads it for the port Unbound listens on.
+
+
+## Keyword `dns_port`
+
+	required:    false
+	scopable:    true
+	group:       dns
+	default:     953
+	convert:     int
+
+**Description:**
+
+The port the daemon serves the cluster zones on, at `listener.dns_addr`.
+
+The default leaves the port 53 to the nameserver of the node. A port below
+1024, as the default, can not be taken by a user of the node while the
+daemon is down, to serve the nameserver a zone of its own. The
+daemon goes on running without serving the zones while the port can not be
+bound, as when another program holds it, and binds it again every 10s.
+
+The nameserver of the node trusts whoever answers on this port: while the
+daemon is down, a process binding it serves the nameserver zones of its own,
+until the daemon, back, gives every zone a serial past theirs. Root may, a
+process root gives the NET_BIND_SERVICE capability, and a container in the
+host network namespace, which needs the root grant: they are trusted with
+the DNS of the node, as with the rest of it, and could as well take the port
+53 of the nameserver while it restarts. Any user may bind the port when
+`net.ipv4.ip_unprivileged_port_start` is at or below it: the daemon then
+says so in the `primary_error` of the dns subsystem status, and in its log.
+
+The `{dnsport}` reference gives it to the templates, as the DNS template v4
+reads it to name the primary of its zones.
+
+
 ## Keyword `dns_sock_gid`
 
 	required:    false
 	scopable:    false
 	group:       dns
-	default:     953
+	deprecated:  since v3.0.0-rc76
 
 **Description:**
 
-The gid owning the unix socket serving the remote backend to the pdns authoritative server.
+The gid of the unix socket the daemon served the pdns authoritative server of
+the DNS template v3 on. The daemon serves no such socket any more: the
+nameserver of the node, as the Unbound of the DNS template v4, transfers the
+zones from listener.dns_addr and listener.dns_port. Ignored.
 
 
 ## Keyword `dns_sock_uid`
@@ -112,11 +194,39 @@ The gid owning the unix socket serving the remote backend to the pdns authoritat
 	required:    false
 	scopable:    false
 	group:       dns
-	default:     953
+	deprecated:  since v3.0.0-rc76
 
 **Description:**
 
-The uid owning the unix socket serving the remote backend to the pdns authoritative server.
+The uid of the unix socket the daemon served the pdns authoritative server of
+the DNS template v3 on. The daemon serves no such socket any more: the
+nameserver of the node, as the Unbound of the DNS template v4, transfers the
+zones from listener.dns_addr and listener.dns_port. Ignored.
+
+
+## Keyword `dns_uid`
+
+	required:    false
+	scopable:    true
+	group:       dns
+	default:     64953
+	convert:     int
+
+**Description:**
+
+The uid the nameserver of the node runs as, the user allowed to query the
+zones the daemon serves on `listener.dns_addr` and `listener.dns_port`,
+beside root, which always is. The default is the uid of the `opensvc-dns`
+user of the Unbound image of the DNS template v4, which runs Unbound as the
+`{dnsuid}` reference says, with the group of the same id.
+
+The daemon reads the user of a query from the socket tables of the kernel,
+and refuses the queries of any other user, and of a client it does not find
+there, as one on another host or in a network namespace of its own: the
+names and addresses of the cluster are not listed to every user of the
+node.
+
+A uid, from 0 to 4294967294.
 
 
 ## Keyword `openid_client_id`
@@ -271,8 +381,15 @@ A sec is named by its path, as `system/sec/public`, or by its name in the
 certificate of `system/sec/cert`.
 
 A certificate renewed is presented from the next connection, on every node.
-`om <sec> certificate renew` obtains the certificate of a listed sec through
-the listener, which serves the http-01 challenge on `listener.acme_port`.
+The daemon speaker renews the ones the secs generate, self-signed or signed
+by a ca of their own namespace, as it does `system/sec/cert`, when they
+expire within 30 days or their names are not their `alt_names`, as the
+listener certificate of a v2 cluster, which `om cluster config migrate`
+lists here. The ones a ca of another namespace signs are renewed by
+`om <sec> certificate renew`, which asks for an admin of the namespace of
+the ca, and so are the acme ones: it obtains the certificate of a listed
+sec through the listener, which serves the http-01 challenge on
+`listener.acme_port`.
 
 
 ## Keyword `ux_owner_group`

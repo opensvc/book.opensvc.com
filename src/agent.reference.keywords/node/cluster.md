@@ -6,7 +6,10 @@
 - cert
 - comment
 - dns
+- dns_contact
+- dns_expire
 - dns_reverse
+- dns_zone
 - drpnodes
 - envs
 - id
@@ -82,9 +85,54 @@ the CRM starts.
 
 If set, the search will also be set to:
 
-1/ `<name>.<namespace>.svc.<clustername>`
-2/ `<namespace>.svc.<clustername>`
-3/ `<clustername>`.
+1/ `<name>.<namespace>.svc.<zone>`
+2/ `<namespace>.svc.<zone>`
+3/ `<zone>`.
+
+`<zone>` is `cluster.dns_zone`, else the cluster name.
+
+
+## Keyword `dns_contact`
+
+	required:    false
+	scopable:    false
+	group:       dns
+
+**Example:**
+
+	dns_contact=dns-admin@example.com
+
+**Description:**
+
+The mailbox of the people in charge of the cluster zones, which their SOA
+names, as `dns-admin@example.com`, or the mailbox written as a name, as
+`hostmaster.example.com`. A local part with a space or a character of the
+zone files, as `;`, is refused.
+
+Unset, the SOA names the hostmaster of the zone, `hostmaster.<clustername>`.
+
+
+## Keyword `dns_expire`
+
+	required:    false
+	scopable:    false
+	group:       dns
+	default:     1h
+	convert:     duration
+
+**Description:**
+
+The expiry the SOA of the cluster zones says: how long a nameserver holding
+a copy of a zone, transferred from the om daemon of its node, goes on
+answering from it while the daemon does not answer, before it answers
+SERVFAIL for the zone.
+
+The copy must outlast a restart or an upgrade of the daemons, all at once
+included; past the expiry, a node whose daemon stays down answers no
+address of the zone rather than old ones.
+
+Between 65s, a refresh and a retry of the nameservers, and 136 years,
+the largest expiry a SOA holds.
 
 
 ## Keyword `dns_reverse`
@@ -107,6 +155,33 @@ namespace, can then list the names of the objects holding the addresses of a
 range, those of the other namespaces included, by looking each address up.
 Set to `false` on a cluster where these names are not to be listed: the
 reverse lookups of its addresses are then not answered.
+
+
+## Keyword `dns_zone`
+
+	required:    false
+	scopable:    false
+	group:       dns
+
+**Example:**
+
+	dns_zone=prod1.dc1.example.com
+
+**Description:**
+
+The apex of the cluster zone, under which the cluster nameservers publish
+the objects, as `<name>.<namespace>.<kind>.<zone>`, and the nodes the
+instances run on, as `<name>.<namespace>.<kind>.<node>.node.<zone>`.
+
+A zone under a domain the site owns, as `prod1.dc1.example.com`, lets its
+nameservers delegate the zone to the cluster nameservers, or forward it to
+them. Unset, the zone is the cluster name. It is a name of letters, digits
+and hyphens, in lower case as served.
+
+The `{fqdn}` and `{domain}` references keep the cluster name: they name
+paths and devices, as the image of a loop disk or the name of a crypt
+device, which a change of zone must not rename. The `{dnszone}` reference
+gives the zone.
 
 
 ## Keyword `drpnodes`
