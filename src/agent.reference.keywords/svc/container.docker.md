@@ -2199,13 +2199,15 @@ Mount the container's root filesystem as read only.
 
 **Description:**
 
-The registry object the pulls of the image log in to, by its path:
-`./registry/<name>` for one of the namespace of the object, and
-`<namespace>/registry/<name>` for one of another namespace, whose `share`
-names the namespace of the object, or `*`, as the ones the cluster
-administrator offers from the system namespace:
+The registry object the pulls of the image log in to, the kind implied:
+`.//<name>` for one of the namespace of the object, and `<namespace>//<name>`
+for one of another namespace, whose `share` names the namespace of the
+object, or `*`, as the ones the cluster administrator offers from the system
+namespace. Its path names it too, `./registry/<name>` or
+`<namespace>/registry/<name>`:
 
-    registry = ./registry/corp
+    registry = .//corp
+    registry = system//mirror
     registry = system/registry/mirror
 
 The engine logs in to the `server` of the registry with its `username` and
@@ -2381,6 +2383,13 @@ The `--cap-add` and `--cap-drop` options are kept with the `cap_add` and
 
 If `true`, try to acquire a type-5 (write exclusive, registrant only) scsi3
 persistent reservation on every path to every disk used by this resource.
+
+The disks are the scsi and multipath disks among the devices of the
+resource. A device made on disks, as a logical volume, a md, a loop device
+or a partition, is not reserved, nor is a filesystem of no device or a
+network one: the resource making such a device reserves its disks, as the
+`disk.vg` of a logical volume. A resource with none of its devices a disk
+reserves nothing, and starts.
 
 Existing reservations are preempted to not block service failover.
 
@@ -2630,6 +2639,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 

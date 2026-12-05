@@ -14,6 +14,7 @@
 
 **Supported keywords:**
 
+- array
 - comment
 - fs_type
 - mkblk_opt
@@ -23,6 +24,29 @@
 - rbd_pool
 - status_schedule
 - type
+
+## Keyword `array`
+
+	required:    false
+	scopable:    false
+	group:       source
+
+**Example:**
+
+	array=./array/ceph1
+
+**Description:**
+
+The ceph array whose cluster holds the images of the pool: `.//<name>` for
+an array of the namespace of the pool, `<name>` for one of the system
+namespace, whose share admits the namespace of the pool, the same written as
+paths, `./array/<name>` and `system/array/<name>`. The rbd commands reach the monitors of the array as its client, with
+its keyring, and not the ceph configuration of the node.
+
+A pool of a namespace other than system names an array: the node reaches no
+other cluster for it. A pool of the system namespace, or a `pool#<name>`
+section, without an array uses the ceph configuration of the node.
+
 
 ## Keyword `comment`
 

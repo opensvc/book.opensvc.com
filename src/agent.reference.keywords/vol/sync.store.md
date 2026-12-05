@@ -899,15 +899,16 @@ a monitor action (reboot or crash the node) if the resource is monitored.
 
 The store the runs of the object are written into:
 
-* a store object, by its path: `./store/<name>` for one of the namespace of
-  the object, `<namespace>/store/<name>` for one of another namespace whose
-  `share` names the namespace of the object, or `*`, as the ones the cluster
-  administrator offers from the system namespace, `system/store/main`;
+* a store the cluster offers, by its name alone: the `system/store/<name>`
+  object, or the `store#<name>` section of the cluster configuration while
+  no such object exists, which `om cluster config migrate` makes the object
+  of, the name naming the same store across;
+* a store object of a namespace, the kind implied: `.//<name>` for one of
+  the namespace of the object, `<namespace>//<name>` for one of another
+  namespace whose `share` names the namespace of the object, or `*`, the
+  same written as paths, `./store/<name>` and `<namespace>/store/<name>`;
 * a store of a sec, `from <sec> store#<name>`, which `om cluster config
-  migrate` makes the `<namespace>/store/<name>` object of;
-* a store of the cluster configuration, by the name of its `store#<name>`
-  section, which `om cluster config migrate` makes the `system/store/<name>`
-  object of, rewriting the references to it.
+  migrate` makes the `<namespace>/store/<name>` object of.
 
 The `type` of the store picks the tool keeping the backups. Every node the
 object runs on reaches the store, so a run written on one node is
@@ -951,6 +952,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 

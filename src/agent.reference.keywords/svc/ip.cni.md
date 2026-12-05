@@ -357,6 +357,10 @@ The name of the CNI network to plug into.
 
 The `default` network is created using the `host-local` bridge plugin.
 
+The name is the one of a `network#<name>` section of the cluster
+configuration, or of a network object, `system/network/<name>`, which an
+object of another namespace names when its `share` admits the namespace.
+
 
 ## Keyword `nsdev`
 
@@ -1144,6 +1148,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 

@@ -18,6 +18,7 @@
 - nodes
 - o
 - ou
+- share
 - st
 - uxuser
 - validity
@@ -198,7 +199,14 @@ The drpnodes can be data synchronization targets for `sync` resources.
 
 **Description:**
 
-Certificate Signing Request Email.
+The email address of the subject of the certificates the object issues and of
+its certificate signing requests, as their emailAddress attribute, after the
+`cn`. An acme sec also gives it to the acme directory as the contact of its
+account.
+
+A ca issued without it keeps its subject at its renewal, the issuer name of
+the certificates it signed: remove its `certificate` key and generate it again
+for a subject with the email.
 
 
 ## Keyword `env`
@@ -403,6 +411,34 @@ Certificate Signing Request Organization.
 **Description:**
 
 Certificate Signing Request Organizational Unit.
+
+
+## Keyword `share`
+
+	required:    false
+	scopable:    false
+	group:       sharing
+	default:     {namespace}
+	convert:     list
+
+**Example:**
+
+	share=ns1 ns2
+
+**Description:**
+
+The namespaces whose objects may install the keys of the user in their
+volumes, or `*` for all of them. By default, the keys of a user are
+installed by the objects of its own namespace alone, the system namespace.
+
+A share hands the password and the certificate private key of the user to
+the objects of the namespaces named, which then authenticate to the api as
+that user, with its grants: a service account. Root alone reads the keys of
+a user, so root alone sets its share.
+
+A volume of a namespace installs them with
+`install = /certs/ from system/usr/<name> key *`, or the deprecated
+`secrets = usr/<name>/*:/certs/`.
 
 
 ## Keyword `st`

@@ -3,6 +3,7 @@
 - [DEFAULT](DEFAULT.md)
 - [ai](ai.md)
 - [arbitrator](arbitrator.md)
+- [array.ceph](array.ceph.md)
 - [array.freenas](array.freenas.md)
 - [array.hds](array.hds.md)
 - [array.hoc](array.hoc.md)

@@ -374,7 +374,7 @@ its group instead.
 
 **Description:**
 
-A list of files and directories to install in the volume from cfg and sec keys, or fetched from an https url.
+A list of files and directories to install in the volume from cfg, sec and usr keys, or fetched from an https url.
 
 	<path> from <obj_path|obj_relpath> [key <key>] [mode <mode>] [user <user>] [group <group>] [signal <sig>:<rid>] [source <uri>] [template] [required]
 	<path> source <https_url> [sha256 <hex>] [mode <mode>] [user <user>] [group <group>] [signal <sig>:<rid>] [required]
@@ -398,6 +398,11 @@ Where:
 
 * `<obj_relpath>` (e.g. `./sec/d`)
   * is the path of the datastore to install keys from, relative to the installing object namespace.
+
+* a user of the system namespace (e.g. `system/usr/sa1`)
+  * installs the password and the certificate of a service account, which authenticate to the api as that
+    user, when its `share` names the namespace of the installing object, a share root alone sets. The files
+    are installed with the mode of a sec key.
 
 * a `*` in the name of `<obj_path|obj_relpath>` (e.g. `./sec/haproxy-*`)
   * installs the keys of each sec or cfg of the namespace whose name matches, the `*` matching one character or
@@ -1340,6 +1345,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 
