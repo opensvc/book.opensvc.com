@@ -2176,13 +2176,15 @@ declaring the same keyword does.
 
 **Description:**
 
-The registry object the pulls of the image log in to, by its path:
-`./registry/<name>` for one of the namespace of the object, and
-`<namespace>/registry/<name>` for one of another namespace, whose `share`
-names the namespace of the object, or `*`, as the ones the cluster
-administrator offers from the system namespace:
+The registry object the pulls of the image log in to, the kind implied:
+`.//<name>` for one of the namespace of the object, and `<namespace>//<name>`
+for one of another namespace, whose `share` names the namespace of the
+object, or `*`, as the ones the cluster administrator offers from the system
+namespace. Its path names it too, `./registry/<name>` or
+`<namespace>/registry/<name>`:
 
-    registry = ./registry/corp
+    registry = .//corp
+    registry = system//mirror
     registry = system/registry/mirror
 
 The engine logs in to the `server` of the registry with its `username` and
@@ -2664,6 +2666,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 

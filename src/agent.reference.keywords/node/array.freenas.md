@@ -106,7 +106,21 @@ Array passwords are usually stored in sec datastores like `system/sec/<array nam
 
 **Description:**
 
-Schedule parameter for the `pusharray` node action.
+The schedule of the push of the array configuration to the collector, the
+`pusharray` job.
+
+For an `array#<name>` section, the job is the node's: each node runs it.
+
+For an array object, the job is the object's, and one node runs it: the
+first node of its `nodes`, in the order they are written, that is up and
+reaches the collector, and the next one when that node is gone. The `nodes`
+keyword says which nodes reach the array, and which one pushes it.
+
+An array whose driver reports nothing to the collector, as ceph or freenas,
+has no `pusharray` job.
+
+`om node schedule list`, or `om system/array/<name> schedule list` for an
+array object, shows the job.
 
 See `usr/share/doc/schedule` for the schedule syntax.
 
@@ -133,7 +147,7 @@ The api request timeout.
 	required:    true
 	scopable:    false
 	group:       identity
-	candidates:  freenas, hds, symmetrix, hp3par, xtremio, hoc, pure, truenas
+	candidates:  ceph, freenas, hds, symmetrix, hp3par, xtremio, hoc, pure, truenas
 
 **Description:**
 

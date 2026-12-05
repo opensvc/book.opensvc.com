@@ -49,11 +49,18 @@ The agent does not interpret the value.
 
 **Example:**
 
-	key=/path/to/key
+	key=from . key ssh_private_key
 
 **Description:**
 
-The path to the private key to use to log in the switch.
+The private key to log in the switch with: `from . key <name>`, a key of the
+switch object holding it, `from <sec> key <name>`, a key of a sec of the
+`system` namespace, or else the path of a file of the node.
+
+A key held in the switch object logs in from any of its nodes, where a file
+has to be on each of them.
+
+Either `password` or `key` must be specified.
 
 
 ## Keyword `method`
@@ -120,7 +127,8 @@ If not set, fallback to the section name suffix.
 The password to use to log in, read from a secret.
 
 The value is `from <path> key <name>`, or a `sec` name alone, in the `system`
-namespace, whose `password` key is read.
+namespace, whose `password` key is read. In a switch object, `from . key
+<name>` names a key of the object itself.
 
 Either `password` or `key` must be specified.
 
@@ -133,8 +141,19 @@ Either `password` or `key` must be specified.
 
 **Description:**
 
-Schedule parameter for the `pushswitch` node action, which inventories the
-switch and reports its configuration to the collector.
+The schedule of the push of the switch configuration to the collector, the
+`pushswitch` job.
+
+For a `switch#<name>` section, the job is the node's: each node reading the
+section runs it.
+
+For a switch object, the job is the object's, and one node runs it: the
+first node of its `nodes`, in the order they are written, that is up and
+reaches the collector, and the next one when that node is gone. The `nodes`
+keyword says which nodes reach the switch, and which one pushes it.
+
+`om node schedule list`, or `om system/switch/<name> schedule list` for a
+switch object, shows the job.
 
 See `usr/share/doc/schedule` for the schedule syntax.
 

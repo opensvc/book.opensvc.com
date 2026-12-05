@@ -76,6 +76,31 @@
    "inherit": "leaf2head",
    "textSum": "3c272fb993f485d9"
   },
+  "cluster/array.ceph.client_id": {
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "96d14641c9a10328",
+   "types": [
+    "ceph"
+   ]
+  },
+  "cluster/array.ceph.keyring": {
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "6010ae614517c1ed",
+   "types": [
+    "ceph"
+   ]
+  },
+  "cluster/array.ceph.mon_host": {
+   "converter": "list",
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "ea986792e187b5cb",
+   "types": [
+    "ceph"
+   ]
+  },
   "cluster/array.freenas.api": {
    "inherit": "leaf2head",
    "required": true,
@@ -341,7 +366,7 @@
   },
   "cluster/array.schedule": {
    "inherit": "leaf2head",
-   "textSum": "f2ff462d0deb4ebf"
+   "textSum": "0be934a968954a0a"
   },
   "cluster/array.symmetrix.name": {
    "inherit": "leaf2head",
@@ -374,6 +399,7 @@
   },
   "cluster/array.type": {
    "candidates": [
+    "ceph",
     "freenas",
     "hds",
     "hoc",
@@ -1691,6 +1717,13 @@
     "pure"
    ]
   },
+  "cluster/pool.rados.array": {
+   "inherit": "leaf2head",
+   "textSum": "1d38a48c630c8689",
+   "types": [
+    "rados"
+   ]
+  },
   "cluster/pool.rados.rbd_namespace": {
    "inherit": "leaf2head",
    "textSum": "254d2334eb76c023",
@@ -1995,7 +2028,7 @@
   },
   "cluster/switch.brocade.key": {
    "inherit": "leaf2head",
-   "textSum": "c2b65da56486d698",
+   "textSum": "b3cdd52f4c23b539",
    "types": [
     "brocade"
    ]
@@ -2021,7 +2054,7 @@
   },
   "cluster/switch.brocade.password": {
    "inherit": "leaf2head",
-   "textSum": "71451242f9b6d596",
+   "textSum": "94d89e78cdcd23ad",
    "types": [
     "brocade"
    ]
@@ -2113,6 +2146,31 @@
    "default": "1",
    "inherit": "leaf2head",
    "textSum": "3c272fb993f485d9"
+  },
+  "node/array.ceph.client_id": {
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "96d14641c9a10328",
+   "types": [
+    "ceph"
+   ]
+  },
+  "node/array.ceph.keyring": {
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "6010ae614517c1ed",
+   "types": [
+    "ceph"
+   ]
+  },
+  "node/array.ceph.mon_host": {
+   "converter": "list",
+   "inherit": "leaf2head",
+   "required": true,
+   "textSum": "ea986792e187b5cb",
+   "types": [
+    "ceph"
+   ]
   },
   "node/array.freenas.api": {
    "inherit": "leaf2head",
@@ -2379,7 +2437,7 @@
   },
   "node/array.schedule": {
    "inherit": "leaf2head",
-   "textSum": "f2ff462d0deb4ebf"
+   "textSum": "0be934a968954a0a"
   },
   "node/array.symmetrix.name": {
    "inherit": "leaf2head",
@@ -2412,6 +2470,7 @@
   },
   "node/array.type": {
    "candidates": [
+    "ceph",
     "freenas",
     "hds",
     "hoc",
@@ -3828,6 +3887,13 @@
     "pure"
    ]
   },
+  "node/pool.rados.array": {
+   "inherit": "leaf2head",
+   "textSum": "1d38a48c630c8689",
+   "types": [
+    "rados"
+   ]
+  },
   "node/pool.rados.rbd_namespace": {
    "inherit": "leaf2head",
    "textSum": "254d2334eb76c023",
@@ -4132,7 +4198,7 @@
   },
   "node/switch.brocade.key": {
    "inherit": "leaf2head",
-   "textSum": "c2b65da56486d698",
+   "textSum": "b3cdd52f4c23b539",
    "types": [
     "brocade"
    ]
@@ -4158,7 +4224,7 @@
   },
   "node/switch.brocade.password": {
    "inherit": "leaf2head",
-   "textSum": "71451242f9b6d596",
+   "textSum": "94d89e78cdcd23ad",
    "types": [
     "brocade"
    ]
@@ -4173,7 +4239,7 @@
   },
   "node/switch.schedule": {
    "inherit": "leaf2head",
-   "textSum": "8debf76e6c705b90"
+   "textSum": "14c9ab9febd7267f"
   },
   "node/switch.type": {
    "candidates": [
@@ -4318,7 +4384,7 @@
   "sec/DEFAULT.email": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "0b232606e8679b6b"
+   "textSum": "1521d253a0439566"
   },
   "sec/DEFAULT.env": {
    "aliases": [
@@ -4782,7 +4848,7 @@
   },
   "svc/DEFAULT.restore_from": {
    "inherit": "leaf2head",
-   "textSum": "3a44a820fe6e2264"
+   "textSum": "8f39af3fde2a2e4f"
   },
   "svc/DEFAULT.rollback": {
    "converter": "bool",
@@ -5460,7 +5526,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "forking"
    ]
@@ -6061,7 +6127,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "simple"
    ]
@@ -6738,7 +6804,7 @@
   "svc/container.docker.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "docker"
    ]
@@ -6802,7 +6868,7 @@
   "svc/container.docker.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "docker"
    ]
@@ -6891,7 +6957,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "docker"
    ]
@@ -7160,7 +7226,7 @@
   "svc/container.kvm.network": {
    "converter": "list",
    "inherit": "leaf2head",
-   "textSum": "a854bc30fb2aaabe",
+   "textSum": "c150633b2099db3a",
    "types": [
     "kvm"
    ]
@@ -7359,7 +7425,7 @@
   "svc/container.kvm.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "kvm"
    ]
@@ -7428,7 +7494,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "kvm"
    ]
@@ -7835,7 +7901,7 @@
   "svc/container.lxc.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lxc"
    ]
@@ -7904,7 +7970,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lxc"
    ]
@@ -8572,7 +8638,7 @@
   "svc/container.oci.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "oci"
    ]
@@ -8636,7 +8702,7 @@
   "svc/container.oci.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "oci"
    ]
@@ -8725,7 +8791,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "oci"
    ]
@@ -9431,7 +9497,7 @@
   "svc/container.podman.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "podman"
    ]
@@ -9513,7 +9579,7 @@
   "svc/container.podman.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "podman"
    ]
@@ -9602,7 +9668,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "podman"
    ]
@@ -9969,7 +10035,7 @@
   "svc/container.vbox.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vbox"
    ]
@@ -10038,7 +10104,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vbox"
    ]
@@ -10374,7 +10440,7 @@
   "svc/disk.crypt.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "crypt"
    ]
@@ -10432,7 +10498,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "crypt"
    ]
@@ -10723,7 +10789,7 @@
   "svc/disk.disk.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "disk"
    ]
@@ -10790,7 +10856,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "disk"
    ]
@@ -10933,7 +10999,7 @@
   "svc/disk.drbd.network": {
    "inherit": "leaf2head",
    "provisioning": true,
-   "textSum": "ec2dcfa7c2acc9db",
+   "textSum": "9bf231741a85cd57",
    "types": [
     "drbd"
    ]
@@ -11094,7 +11160,7 @@
   "svc/disk.drbd.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "drbd"
    ]
@@ -11143,7 +11209,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "drbd"
    ]
@@ -11463,7 +11529,7 @@
   "svc/disk.hp3par.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hp3par"
    ]
@@ -11533,7 +11599,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hp3par"
    ]
@@ -11816,7 +11882,7 @@
   "svc/disk.loop.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "loop"
    ]
@@ -11875,7 +11941,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "loop"
    ]
@@ -12144,7 +12210,7 @@
   "svc/disk.lv.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lv"
    ]
@@ -12203,7 +12269,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lv"
    ]
@@ -12504,7 +12570,7 @@
   "svc/disk.lvm.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lvm"
    ]
@@ -12553,7 +12619,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lvm"
    ]
@@ -12850,7 +12916,7 @@
   "svc/disk.md.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "md"
    ]
@@ -12910,7 +12976,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "md"
    ]
@@ -12952,6 +13018,13 @@
    "provisioning": true,
    "scopable": true,
    "textSum": "73697af11bdd8d7e",
+   "types": [
+    "rados"
+   ]
+  },
+  "svc/disk.rados.array": {
+   "inherit": "leaf2head",
+   "textSum": "a1bd5d990f5d800f",
    "types": [
     "rados"
    ]
@@ -13218,7 +13291,7 @@
   "svc/disk.rados.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "rados"
    ]
@@ -13277,7 +13350,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rados"
    ]
@@ -13565,7 +13638,7 @@
   "svc/disk.raw.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "raw"
    ]
@@ -13614,7 +13687,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "raw"
    ]
@@ -13930,7 +14003,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_nfs_cg"
    ]
@@ -14230,7 +14303,7 @@
   "svc/disk.vg.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vg"
    ]
@@ -14279,7 +14352,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vg"
    ]
@@ -14582,7 +14655,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xp8"
    ]
@@ -14873,7 +14946,7 @@
   "svc/disk.zpool.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "zpool"
    ]
@@ -14922,7 +14995,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zpool"
    ]
@@ -15219,7 +15292,7 @@
   "svc/disk.zvol.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "zvol"
    ]
@@ -15278,7 +15351,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zvol"
    ]
@@ -15443,7 +15516,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "9pfs"
    ]
@@ -15632,7 +15705,7 @@
   "svc/fs.9pfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "9pfs"
    ]
@@ -15712,7 +15785,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "9pfs"
    ]
@@ -15893,7 +15966,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "afs"
    ]
@@ -16082,7 +16155,7 @@
   "svc/fs.afs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "afs"
    ]
@@ -16162,7 +16235,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "afs"
    ]
@@ -16343,7 +16416,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "bfs"
    ]
@@ -16532,7 +16605,7 @@
   "svc/fs.bfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "bfs"
    ]
@@ -16612,7 +16685,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "bfs"
    ]
@@ -16793,7 +16866,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "bind"
    ]
@@ -16982,7 +17055,7 @@
   "svc/fs.bind.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "bind"
    ]
@@ -17062,7 +17135,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "bind"
    ]
@@ -17243,7 +17316,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "btrfs"
    ]
@@ -17442,7 +17515,7 @@
   "svc/fs.btrfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "btrfs"
    ]
@@ -17531,7 +17604,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfs"
    ]
@@ -17712,7 +17785,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "cephfs"
    ]
@@ -17901,7 +17974,7 @@
   "svc/fs.cephfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "cephfs"
    ]
@@ -17981,7 +18054,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "cephfs"
    ]
@@ -18162,7 +18235,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "cifs"
    ]
@@ -18351,7 +18424,7 @@
   "svc/fs.cifs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "cifs"
    ]
@@ -18431,7 +18504,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "cifs"
    ]
@@ -18593,7 +18666,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "directory"
    ]
@@ -18818,7 +18891,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "directory"
    ]
@@ -18991,7 +19064,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext2"
    ]
@@ -19180,7 +19253,7 @@
   "svc/fs.ext2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext2"
    ]
@@ -19260,7 +19333,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext2"
    ]
@@ -19441,7 +19514,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext3"
    ]
@@ -19630,7 +19703,7 @@
   "svc/fs.ext3.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext3"
    ]
@@ -19710,7 +19783,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext3"
    ]
@@ -19891,7 +19964,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext4"
    ]
@@ -20080,7 +20153,7 @@
   "svc/fs.ext4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext4"
    ]
@@ -20160,7 +20233,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext4"
    ]
@@ -20341,7 +20414,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "f2fs"
    ]
@@ -20530,7 +20603,7 @@
   "svc/fs.f2fs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "f2fs"
    ]
@@ -20610,7 +20683,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "f2fs"
    ]
@@ -20890,7 +20963,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "flag"
    ]
@@ -21055,7 +21128,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gfs"
    ]
@@ -21244,7 +21317,7 @@
   "svc/fs.gfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gfs"
    ]
@@ -21324,7 +21397,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gfs"
    ]
@@ -21505,7 +21578,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gfs2"
    ]
@@ -21694,7 +21767,7 @@
   "svc/fs.gfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gfs2"
    ]
@@ -21774,7 +21847,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gfs2"
    ]
@@ -21955,7 +22028,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "glusterfs"
    ]
@@ -22144,7 +22217,7 @@
   "svc/fs.glusterfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "glusterfs"
    ]
@@ -22224,7 +22297,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "glusterfs"
    ]
@@ -22405,7 +22478,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gpfs"
    ]
@@ -22594,7 +22667,7 @@
   "svc/fs.gpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gpfs"
    ]
@@ -22674,7 +22747,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gpfs"
    ]
@@ -22855,7 +22928,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hfs"
    ]
@@ -23044,7 +23117,7 @@
   "svc/fs.hfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hfs"
    ]
@@ -23124,7 +23197,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hfs"
    ]
@@ -23305,7 +23378,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hfsplus"
    ]
@@ -23494,7 +23567,7 @@
   "svc/fs.hfsplus.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hfsplus"
    ]
@@ -23574,7 +23647,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hfsplus"
    ]
@@ -23755,7 +23828,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hpfs"
    ]
@@ -23944,7 +24017,7 @@
   "svc/fs.hpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hpfs"
    ]
@@ -24024,7 +24097,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hpfs"
    ]
@@ -24205,7 +24278,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jffs"
    ]
@@ -24394,7 +24467,7 @@
   "svc/fs.jffs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jffs"
    ]
@@ -24474,7 +24547,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jffs"
    ]
@@ -24655,7 +24728,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jffs2"
    ]
@@ -24844,7 +24917,7 @@
   "svc/fs.jffs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jffs2"
    ]
@@ -24924,7 +24997,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jffs2"
    ]
@@ -25105,7 +25178,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jfs"
    ]
@@ -25294,7 +25367,7 @@
   "svc/fs.jfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jfs"
    ]
@@ -25374,7 +25447,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jfs"
    ]
@@ -25555,7 +25628,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jfs2"
    ]
@@ -25744,7 +25817,7 @@
   "svc/fs.jfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jfs2"
    ]
@@ -25824,7 +25897,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jfs2"
    ]
@@ -26005,7 +26078,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "lofs"
    ]
@@ -26194,7 +26267,7 @@
   "svc/fs.lofs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lofs"
    ]
@@ -26274,7 +26347,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lofs"
    ]
@@ -26455,7 +26528,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "logfs"
    ]
@@ -26644,7 +26717,7 @@
   "svc/fs.logfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "logfs"
    ]
@@ -26724,7 +26797,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "logfs"
    ]
@@ -26905,7 +26978,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "minix"
    ]
@@ -27094,7 +27167,7 @@
   "svc/fs.minix.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "minix"
    ]
@@ -27174,7 +27247,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "minix"
    ]
@@ -27355,7 +27428,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "msdos"
    ]
@@ -27544,7 +27617,7 @@
   "svc/fs.msdos.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "msdos"
    ]
@@ -27624,7 +27697,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "msdos"
    ]
@@ -27805,7 +27878,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ncpfs"
    ]
@@ -27994,7 +28067,7 @@
   "svc/fs.ncpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ncpfs"
    ]
@@ -28074,7 +28147,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ncpfs"
    ]
@@ -28255,7 +28328,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nfs"
    ]
@@ -28444,7 +28517,7 @@
   "svc/fs.nfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nfs"
    ]
@@ -28524,7 +28597,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs"
    ]
@@ -28705,7 +28778,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nfs4"
    ]
@@ -28894,7 +28967,7 @@
   "svc/fs.nfs4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nfs4"
    ]
@@ -28974,7 +29047,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs4"
    ]
@@ -29155,7 +29228,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nilfs"
    ]
@@ -29344,7 +29417,7 @@
   "svc/fs.nilfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nilfs"
    ]
@@ -29424,7 +29497,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nilfs"
    ]
@@ -29605,7 +29678,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "none"
    ]
@@ -29794,7 +29867,7 @@
   "svc/fs.none.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "none"
    ]
@@ -29874,7 +29947,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "none"
    ]
@@ -30055,7 +30128,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ntfs"
    ]
@@ -30244,7 +30317,7 @@
   "svc/fs.ntfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ntfs"
    ]
@@ -30324,7 +30397,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ntfs"
    ]
@@ -30505,7 +30578,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ocfs"
    ]
@@ -30694,7 +30767,7 @@
   "svc/fs.ocfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ocfs"
    ]
@@ -30774,7 +30847,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ocfs"
    ]
@@ -30955,7 +31028,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ocfs2"
    ]
@@ -31144,7 +31217,7 @@
   "svc/fs.ocfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ocfs2"
    ]
@@ -31224,7 +31297,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ocfs2"
    ]
@@ -31405,7 +31478,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "qnx4"
    ]
@@ -31594,7 +31667,7 @@
   "svc/fs.qnx4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "qnx4"
    ]
@@ -31674,7 +31747,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "qnx4"
    ]
@@ -31855,7 +31928,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "reiserfs"
    ]
@@ -32044,7 +32117,7 @@
   "svc/fs.reiserfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "reiserfs"
    ]
@@ -32124,7 +32197,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "reiserfs"
    ]
@@ -32305,7 +32378,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "reiserfs4"
    ]
@@ -32494,7 +32567,7 @@
   "svc/fs.reiserfs4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "reiserfs4"
    ]
@@ -32574,7 +32647,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "reiserfs4"
    ]
@@ -32755,7 +32828,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "rpc_pipefs"
    ]
@@ -32944,7 +33017,7 @@
   "svc/fs.rpc_pipefs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "rpc_pipefs"
    ]
@@ -33024,7 +33097,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rpc_pipefs"
    ]
@@ -33231,7 +33304,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "sgcp_nfs"
    ]
@@ -33496,7 +33569,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_nfs"
    ]
@@ -33686,7 +33759,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "smbfs"
    ]
@@ -33875,7 +33948,7 @@
   "svc/fs.smbfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "smbfs"
    ]
@@ -33955,7 +34028,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "smbfs"
    ]
@@ -34136,7 +34209,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "tmpfs"
    ]
@@ -34335,7 +34408,7 @@
   "svc/fs.tmpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "tmpfs"
    ]
@@ -34426,7 +34499,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "tmpfs"
    ]
@@ -34607,7 +34680,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "tux3"
    ]
@@ -34796,7 +34869,7 @@
   "svc/fs.tux3.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "tux3"
    ]
@@ -34876,7 +34949,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "tux3"
    ]
@@ -35057,7 +35130,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ufs"
    ]
@@ -35246,7 +35319,7 @@
   "svc/fs.ufs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ufs"
    ]
@@ -35326,7 +35399,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ufs"
    ]
@@ -35507,7 +35580,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ufs2"
    ]
@@ -35696,7 +35769,7 @@
   "svc/fs.ufs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ufs2"
    ]
@@ -35776,7 +35849,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ufs2"
    ]
@@ -35957,7 +36030,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "umsdos"
    ]
@@ -36146,7 +36219,7 @@
   "svc/fs.umsdos.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "umsdos"
    ]
@@ -36226,7 +36299,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "umsdos"
    ]
@@ -36407,7 +36480,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "vfat"
    ]
@@ -36596,7 +36669,7 @@
   "svc/fs.vfat.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vfat"
    ]
@@ -36676,7 +36749,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vfat"
    ]
@@ -36857,7 +36930,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "vxfs"
    ]
@@ -37046,7 +37119,7 @@
   "svc/fs.vxfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vxfs"
    ]
@@ -37126,7 +37199,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vxfs"
    ]
@@ -37307,7 +37380,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "xfs"
    ]
@@ -37496,7 +37569,7 @@
   "svc/fs.xfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "xfs"
    ]
@@ -37576,7 +37649,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xfs"
    ]
@@ -37757,7 +37830,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "xia"
    ]
@@ -37946,7 +38019,7 @@
   "svc/fs.xia.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "xia"
    ]
@@ -38026,7 +38099,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xia"
    ]
@@ -38197,7 +38270,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "zfs"
    ]
@@ -38479,7 +38552,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfs"
    ]
@@ -38638,7 +38711,7 @@
    "default": "default",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6ffc8664d129de13",
+   "textSum": "635059a35587b112",
    "types": [
     "cni"
    ]
@@ -38816,7 +38889,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "cni"
    ]
@@ -39077,7 +39150,7 @@
   "svc/ip.docker.network": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "cdf5b9bbc2f9b981",
+   "textSum": "a6e3c67fcc5d0c5f",
    "types": [
     "docker"
    ]
@@ -39252,7 +39325,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "docker"
    ]
@@ -39474,7 +39547,7 @@
   "svc/ip.host.netmask": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "c4419ac61db6728e",
+   "textSum": "d8c4a60fc897763b",
    "types": [
     "host"
    ]
@@ -39482,7 +39555,7 @@
   "svc/ip.host.network": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6c5bee19a587184c",
+   "textSum": "479e4fecbc2a8c62",
    "types": [
     "host"
    ]
@@ -39640,7 +39713,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "host"
    ]
@@ -39901,7 +39974,7 @@
   "svc/ip.netns.network": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "cdf5b9bbc2f9b981",
+   "textSum": "a6e3c67fcc5d0c5f",
    "types": [
     "netns"
    ]
@@ -40076,7 +40149,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "netns"
    ]
@@ -40405,7 +40478,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "route"
    ]
@@ -40697,7 +40770,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rule"
    ]
@@ -40985,7 +41058,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_dnsalias"
    ]
@@ -41293,7 +41366,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs"
    ]
@@ -41542,7 +41615,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfs"
    ]
@@ -41823,7 +41896,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfssnap"
    ]
@@ -42097,7 +42170,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rsync"
    ]
@@ -42365,7 +42438,7 @@
   "svc/sync.store.store": {
    "inherit": "leaf2head",
    "required": true,
-   "textSum": "91ce127d685dea65",
+   "textSum": "0337aece0d61fa5d",
    "types": [
     "store"
    ]
@@ -42382,7 +42455,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "store"
    ]
@@ -42652,7 +42725,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "symsnapvx"
    ]
@@ -42946,7 +43019,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "symsrdfs"
    ]
@@ -43222,7 +43295,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfs"
    ]
@@ -43502,7 +43575,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfssnap"
    ]
@@ -43912,7 +43985,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "acme"
    ]
@@ -44566,7 +44639,7 @@
   "svc/task.docker.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "docker"
    ]
@@ -44708,7 +44781,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "docker"
    ]
@@ -45330,7 +45403,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "host"
    ]
@@ -45993,7 +46066,7 @@
   "svc/task.oci.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "oci"
    ]
@@ -46135,7 +46208,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "oci"
    ]
@@ -46827,7 +46900,7 @@
   "svc/task.podman.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "podman"
    ]
@@ -46987,7 +47060,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "podman"
    ]
@@ -47224,7 +47297,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     ""
    ]
@@ -47249,7 +47322,6 @@
   },
   "svc/volume..nodes": {
    "converter": "nodes",
-   "default": "{.nodes}",
    "inherit": "leaf2head",
    "provisioning": true,
    "scopable": true,
@@ -47472,7 +47544,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     ""
    ]
@@ -47569,7 +47641,7 @@
   "usr/DEFAULT.email": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "0b232606e8679b6b"
+   "textSum": "1521d253a0439566"
   },
   "usr/DEFAULT.env": {
    "aliases": [
@@ -47612,6 +47684,12 @@
    "inherit": "leaf2head",
    "scopable": true,
    "textSum": "870617c30298ef99"
+  },
+  "usr/DEFAULT.share": {
+   "converter": "list",
+   "default": "{namespace}",
+   "inherit": "leaf2head",
+   "textSum": "9ce92d624601da24"
   },
   "usr/DEFAULT.st": {
    "inherit": "leaf2head",
@@ -47910,7 +47988,7 @@
   },
   "vol/DEFAULT.restore_from": {
    "inherit": "leaf2head",
-   "textSum": "3a44a820fe6e2264"
+   "textSum": "8f39af3fde2a2e4f"
   },
   "vol/DEFAULT.rollback": {
    "converter": "bool",
@@ -48357,7 +48435,7 @@
   "vol/disk.crypt.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "crypt"
    ]
@@ -48415,7 +48493,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "crypt"
    ]
@@ -48706,7 +48784,7 @@
   "vol/disk.disk.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "disk"
    ]
@@ -48773,7 +48851,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "disk"
    ]
@@ -48916,7 +48994,7 @@
   "vol/disk.drbd.network": {
    "inherit": "leaf2head",
    "provisioning": true,
-   "textSum": "ec2dcfa7c2acc9db",
+   "textSum": "9bf231741a85cd57",
    "types": [
     "drbd"
    ]
@@ -49077,7 +49155,7 @@
   "vol/disk.drbd.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "drbd"
    ]
@@ -49126,7 +49204,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "drbd"
    ]
@@ -49446,7 +49524,7 @@
   "vol/disk.hp3par.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hp3par"
    ]
@@ -49516,7 +49594,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hp3par"
    ]
@@ -49799,7 +49877,7 @@
   "vol/disk.loop.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "loop"
    ]
@@ -49858,7 +49936,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "loop"
    ]
@@ -50127,7 +50205,7 @@
   "vol/disk.lv.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lv"
    ]
@@ -50186,7 +50264,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lv"
    ]
@@ -50487,7 +50565,7 @@
   "vol/disk.lvm.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lvm"
    ]
@@ -50536,7 +50614,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lvm"
    ]
@@ -50833,7 +50911,7 @@
   "vol/disk.md.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "md"
    ]
@@ -50893,7 +50971,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "md"
    ]
@@ -50935,6 +51013,13 @@
    "provisioning": true,
    "scopable": true,
    "textSum": "73697af11bdd8d7e",
+   "types": [
+    "rados"
+   ]
+  },
+  "vol/disk.rados.array": {
+   "inherit": "leaf2head",
+   "textSum": "a1bd5d990f5d800f",
    "types": [
     "rados"
    ]
@@ -51201,7 +51286,7 @@
   "vol/disk.rados.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "rados"
    ]
@@ -51260,7 +51345,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rados"
    ]
@@ -51548,7 +51633,7 @@
   "vol/disk.raw.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "raw"
    ]
@@ -51597,7 +51682,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "raw"
    ]
@@ -51913,7 +51998,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_nfs_cg"
    ]
@@ -52213,7 +52298,7 @@
   "vol/disk.vg.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vg"
    ]
@@ -52262,7 +52347,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vg"
    ]
@@ -52565,7 +52650,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xp8"
    ]
@@ -52856,7 +52941,7 @@
   "vol/disk.zpool.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "zpool"
    ]
@@ -52905,7 +52990,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zpool"
    ]
@@ -53202,7 +53287,7 @@
   "vol/disk.zvol.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "zvol"
    ]
@@ -53261,7 +53346,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zvol"
    ]
@@ -53426,7 +53511,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "9pfs"
    ]
@@ -53615,7 +53700,7 @@
   "vol/fs.9pfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "9pfs"
    ]
@@ -53695,7 +53780,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "9pfs"
    ]
@@ -53876,7 +53961,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "afs"
    ]
@@ -54065,7 +54150,7 @@
   "vol/fs.afs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "afs"
    ]
@@ -54145,7 +54230,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "afs"
    ]
@@ -54326,7 +54411,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "bfs"
    ]
@@ -54515,7 +54600,7 @@
   "vol/fs.bfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "bfs"
    ]
@@ -54595,7 +54680,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "bfs"
    ]
@@ -54776,7 +54861,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "bind"
    ]
@@ -54965,7 +55050,7 @@
   "vol/fs.bind.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "bind"
    ]
@@ -55045,7 +55130,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "bind"
    ]
@@ -55226,7 +55311,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "btrfs"
    ]
@@ -55425,7 +55510,7 @@
   "vol/fs.btrfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "btrfs"
    ]
@@ -55514,7 +55599,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfs"
    ]
@@ -55695,7 +55780,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "cephfs"
    ]
@@ -55884,7 +55969,7 @@
   "vol/fs.cephfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "cephfs"
    ]
@@ -55964,7 +56049,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "cephfs"
    ]
@@ -56145,7 +56230,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "cifs"
    ]
@@ -56334,7 +56419,7 @@
   "vol/fs.cifs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "cifs"
    ]
@@ -56414,7 +56499,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "cifs"
    ]
@@ -56576,7 +56661,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "directory"
    ]
@@ -56801,7 +56886,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "directory"
    ]
@@ -56974,7 +57059,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext2"
    ]
@@ -57163,7 +57248,7 @@
   "vol/fs.ext2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext2"
    ]
@@ -57243,7 +57328,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext2"
    ]
@@ -57424,7 +57509,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext3"
    ]
@@ -57613,7 +57698,7 @@
   "vol/fs.ext3.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext3"
    ]
@@ -57693,7 +57778,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext3"
    ]
@@ -57874,7 +57959,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ext4"
    ]
@@ -58063,7 +58148,7 @@
   "vol/fs.ext4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ext4"
    ]
@@ -58143,7 +58228,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ext4"
    ]
@@ -58324,7 +58409,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "f2fs"
    ]
@@ -58513,7 +58598,7 @@
   "vol/fs.f2fs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "f2fs"
    ]
@@ -58593,7 +58678,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "f2fs"
    ]
@@ -58873,7 +58958,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "flag"
    ]
@@ -59038,7 +59123,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gfs"
    ]
@@ -59227,7 +59312,7 @@
   "vol/fs.gfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gfs"
    ]
@@ -59307,7 +59392,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gfs"
    ]
@@ -59488,7 +59573,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gfs2"
    ]
@@ -59677,7 +59762,7 @@
   "vol/fs.gfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gfs2"
    ]
@@ -59757,7 +59842,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gfs2"
    ]
@@ -59938,7 +60023,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "glusterfs"
    ]
@@ -60127,7 +60212,7 @@
   "vol/fs.glusterfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "glusterfs"
    ]
@@ -60207,7 +60292,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "glusterfs"
    ]
@@ -60388,7 +60473,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "gpfs"
    ]
@@ -60577,7 +60662,7 @@
   "vol/fs.gpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "gpfs"
    ]
@@ -60657,7 +60742,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "gpfs"
    ]
@@ -60838,7 +60923,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hfs"
    ]
@@ -61027,7 +61112,7 @@
   "vol/fs.hfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hfs"
    ]
@@ -61107,7 +61192,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hfs"
    ]
@@ -61288,7 +61373,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hfsplus"
    ]
@@ -61477,7 +61562,7 @@
   "vol/fs.hfsplus.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hfsplus"
    ]
@@ -61557,7 +61642,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hfsplus"
    ]
@@ -61738,7 +61823,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "hpfs"
    ]
@@ -61927,7 +62012,7 @@
   "vol/fs.hpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "hpfs"
    ]
@@ -62007,7 +62092,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "hpfs"
    ]
@@ -62188,7 +62273,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jffs"
    ]
@@ -62377,7 +62462,7 @@
   "vol/fs.jffs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jffs"
    ]
@@ -62457,7 +62542,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jffs"
    ]
@@ -62638,7 +62723,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jffs2"
    ]
@@ -62827,7 +62912,7 @@
   "vol/fs.jffs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jffs2"
    ]
@@ -62907,7 +62992,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jffs2"
    ]
@@ -63088,7 +63173,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jfs"
    ]
@@ -63277,7 +63362,7 @@
   "vol/fs.jfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jfs"
    ]
@@ -63357,7 +63442,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jfs"
    ]
@@ -63538,7 +63623,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "jfs2"
    ]
@@ -63727,7 +63812,7 @@
   "vol/fs.jfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "jfs2"
    ]
@@ -63807,7 +63892,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "jfs2"
    ]
@@ -63988,7 +64073,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "lofs"
    ]
@@ -64177,7 +64262,7 @@
   "vol/fs.lofs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "lofs"
    ]
@@ -64257,7 +64342,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "lofs"
    ]
@@ -64438,7 +64523,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "logfs"
    ]
@@ -64627,7 +64712,7 @@
   "vol/fs.logfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "logfs"
    ]
@@ -64707,7 +64792,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "logfs"
    ]
@@ -64888,7 +64973,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "minix"
    ]
@@ -65077,7 +65162,7 @@
   "vol/fs.minix.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "minix"
    ]
@@ -65157,7 +65242,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "minix"
    ]
@@ -65338,7 +65423,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "msdos"
    ]
@@ -65527,7 +65612,7 @@
   "vol/fs.msdos.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "msdos"
    ]
@@ -65607,7 +65692,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "msdos"
    ]
@@ -65788,7 +65873,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ncpfs"
    ]
@@ -65977,7 +66062,7 @@
   "vol/fs.ncpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ncpfs"
    ]
@@ -66057,7 +66142,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ncpfs"
    ]
@@ -66238,7 +66323,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nfs"
    ]
@@ -66427,7 +66512,7 @@
   "vol/fs.nfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nfs"
    ]
@@ -66507,7 +66592,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs"
    ]
@@ -66688,7 +66773,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nfs4"
    ]
@@ -66877,7 +66962,7 @@
   "vol/fs.nfs4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nfs4"
    ]
@@ -66957,7 +67042,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs4"
    ]
@@ -67138,7 +67223,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "nilfs"
    ]
@@ -67327,7 +67412,7 @@
   "vol/fs.nilfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "nilfs"
    ]
@@ -67407,7 +67492,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nilfs"
    ]
@@ -67588,7 +67673,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "none"
    ]
@@ -67777,7 +67862,7 @@
   "vol/fs.none.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "none"
    ]
@@ -67857,7 +67942,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "none"
    ]
@@ -68038,7 +68123,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ntfs"
    ]
@@ -68227,7 +68312,7 @@
   "vol/fs.ntfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ntfs"
    ]
@@ -68307,7 +68392,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ntfs"
    ]
@@ -68488,7 +68573,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ocfs"
    ]
@@ -68677,7 +68762,7 @@
   "vol/fs.ocfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ocfs"
    ]
@@ -68757,7 +68842,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ocfs"
    ]
@@ -68938,7 +69023,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ocfs2"
    ]
@@ -69127,7 +69212,7 @@
   "vol/fs.ocfs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ocfs2"
    ]
@@ -69207,7 +69292,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ocfs2"
    ]
@@ -69388,7 +69473,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "qnx4"
    ]
@@ -69577,7 +69662,7 @@
   "vol/fs.qnx4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "qnx4"
    ]
@@ -69657,7 +69742,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "qnx4"
    ]
@@ -69838,7 +69923,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "reiserfs"
    ]
@@ -70027,7 +70112,7 @@
   "vol/fs.reiserfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "reiserfs"
    ]
@@ -70107,7 +70192,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "reiserfs"
    ]
@@ -70288,7 +70373,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "reiserfs4"
    ]
@@ -70477,7 +70562,7 @@
   "vol/fs.reiserfs4.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "reiserfs4"
    ]
@@ -70557,7 +70642,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "reiserfs4"
    ]
@@ -70738,7 +70823,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "rpc_pipefs"
    ]
@@ -70927,7 +71012,7 @@
   "vol/fs.rpc_pipefs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "rpc_pipefs"
    ]
@@ -71007,7 +71092,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rpc_pipefs"
    ]
@@ -71214,7 +71299,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "sgcp_nfs"
    ]
@@ -71479,7 +71564,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_nfs"
    ]
@@ -71669,7 +71754,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "smbfs"
    ]
@@ -71858,7 +71943,7 @@
   "vol/fs.smbfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "smbfs"
    ]
@@ -71938,7 +72023,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "smbfs"
    ]
@@ -72119,7 +72204,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "tmpfs"
    ]
@@ -72318,7 +72403,7 @@
   "vol/fs.tmpfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "tmpfs"
    ]
@@ -72409,7 +72494,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "tmpfs"
    ]
@@ -72590,7 +72675,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "tux3"
    ]
@@ -72779,7 +72864,7 @@
   "vol/fs.tux3.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "tux3"
    ]
@@ -72859,7 +72944,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "tux3"
    ]
@@ -73040,7 +73125,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ufs"
    ]
@@ -73229,7 +73314,7 @@
   "vol/fs.ufs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ufs"
    ]
@@ -73309,7 +73394,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ufs"
    ]
@@ -73490,7 +73575,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "ufs2"
    ]
@@ -73679,7 +73764,7 @@
   "vol/fs.ufs2.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "ufs2"
    ]
@@ -73759,7 +73844,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "ufs2"
    ]
@@ -73940,7 +74025,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "umsdos"
    ]
@@ -74129,7 +74214,7 @@
   "vol/fs.umsdos.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "umsdos"
    ]
@@ -74209,7 +74294,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "umsdos"
    ]
@@ -74390,7 +74475,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "vfat"
    ]
@@ -74579,7 +74664,7 @@
   "vol/fs.vfat.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vfat"
    ]
@@ -74659,7 +74744,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vfat"
    ]
@@ -74840,7 +74925,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "vxfs"
    ]
@@ -75029,7 +75114,7 @@
   "vol/fs.vxfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "vxfs"
    ]
@@ -75109,7 +75194,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "vxfs"
    ]
@@ -75290,7 +75375,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "xfs"
    ]
@@ -75479,7 +75564,7 @@
   "vol/fs.xfs.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "xfs"
    ]
@@ -75559,7 +75644,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xfs"
    ]
@@ -75740,7 +75825,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "xia"
    ]
@@ -75929,7 +76014,7 @@
   "vol/fs.xia.scsireserv": {
    "converter": "bool",
    "inherit": "leaf2head",
-   "textSum": "0ea5d592eda639a0",
+   "textSum": "2fd2d3639697c7b0",
    "types": [
     "xia"
    ]
@@ -76009,7 +76094,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "xia"
    ]
@@ -76180,7 +76265,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     "zfs"
    ]
@@ -76462,7 +76547,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfs"
    ]
@@ -76766,7 +76851,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "sgcp_dnsalias"
    ]
@@ -77074,7 +77159,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "nfs"
    ]
@@ -77323,7 +77408,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfs"
    ]
@@ -77604,7 +77689,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "btrfssnap"
    ]
@@ -77878,7 +77963,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "rsync"
    ]
@@ -78146,7 +78231,7 @@
   "vol/sync.store.store": {
    "inherit": "leaf2head",
    "required": true,
-   "textSum": "91ce127d685dea65",
+   "textSum": "0337aece0d61fa5d",
    "types": [
     "store"
    ]
@@ -78163,7 +78248,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "store"
    ]
@@ -78433,7 +78518,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "symsnapvx"
    ]
@@ -78727,7 +78812,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "symsrdfs"
    ]
@@ -79003,7 +79088,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfs"
    ]
@@ -79283,7 +79368,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "zfssnap"
    ]
@@ -79933,7 +80018,7 @@
   "vol/task.docker.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "docker"
    ]
@@ -80075,7 +80160,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "docker"
    ]
@@ -80697,7 +80782,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "host"
    ]
@@ -81360,7 +81445,7 @@
   "vol/task.oci.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "oci"
    ]
@@ -81502,7 +81587,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "oci"
    ]
@@ -82194,7 +82279,7 @@
   "vol/task.podman.registry": {
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "6a9322feb1731f40",
+   "textSum": "99c6c555f633b0c4",
    "types": [
     "podman"
    ]
@@ -82354,7 +82439,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     "podman"
    ]
@@ -82591,7 +82676,7 @@
    "converter": "shlex",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "29bb54f863cd7b82",
+   "textSum": "551be82d5821f800",
    "types": [
     ""
    ]
@@ -82616,7 +82701,6 @@
   },
   "vol/volume..nodes": {
    "converter": "nodes",
-   "default": "{.nodes}",
    "inherit": "leaf2head",
    "provisioning": true,
    "scopable": true,
@@ -82839,7 +82923,7 @@
    "converter": "set",
    "inherit": "leaf2head",
    "scopable": true,
-   "textSum": "27dd22c0175b2339",
+   "textSum": "617b0a41a4767c92",
    "types": [
     ""
    ]
@@ -82889,5 +82973,5 @@
    ]
   }
  },
- "version": "v3.0.0-rc76"
+ "version": "v3.0.0-rc78"
 }

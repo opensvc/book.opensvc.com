@@ -1,4 +1,4 @@
-# Agent Keywords Reference (v3.0.0-rc76)
+# Agent Keywords Reference (v3.0.0-rc78)
 
 - [Keyword changes](agent.reference.keywords/changes.md)
 - [Removed keywords](agent.reference.keywords/removed.md)
@@ -6,6 +6,7 @@
   - [DEFAULT](agent.reference.keywords/node/DEFAULT.md)
   - [ai](agent.reference.keywords/node/ai.md)
   - [arbitrator](agent.reference.keywords/node/arbitrator.md)
+  - [array.ceph](agent.reference.keywords/node/array.ceph.md)
   - [array.freenas](agent.reference.keywords/node/array.freenas.md)
   - [array.hds](agent.reference.keywords/node/array.hds.md)
   - [array.hoc](agent.reference.keywords/node/array.hoc.md)
@@ -61,6 +62,7 @@
   - [DEFAULT](agent.reference.keywords/cluster/DEFAULT.md)
   - [ai](agent.reference.keywords/cluster/ai.md)
   - [arbitrator](agent.reference.keywords/cluster/arbitrator.md)
+  - [array.ceph](agent.reference.keywords/cluster/array.ceph.md)
   - [array.freenas](agent.reference.keywords/cluster/array.freenas.md)
   - [array.hds](agent.reference.keywords/cluster/array.hds.md)
   - [array.hoc](agent.reference.keywords/cluster/array.hoc.md)

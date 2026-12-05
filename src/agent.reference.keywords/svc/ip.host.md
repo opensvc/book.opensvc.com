@@ -487,17 +487,19 @@ evaluation.
 
 The netmask to configure with the address resolved from `name`.
 
-If an ip is already plumbed on the root interface, the netmask default is the
-netmask of this existing ip.
-
-`netmask` is mandatory for interfaces dedicated to the object. Dummy interfaces
-are likely to be in this case.
+If not set, the netmask is the one of the first address of the same family on
+the interface, `eth0` for a `dev` of `eth0:1`. With no such address, as on an
+interface dedicated to the object, a dummy interface, the start is refused:
+set `netmask`.
 
 The format is:
 
-* dotted or octal for IPv4, ex: `255.255.252.0` or `22`.
+* a prefix length, of 1 to 32 for IPv4 and 1 to 128 for IPv6, ex: `22` or `64`.
 
-* octal only for IPv6, ex: `64`.
+* a contiguous dotted mask for IPv4, ex: `255.255.252.0`.
+
+Another value is refused by the validation of the configuration, and a prefix
+length longer than the address, as `33` for an IPv4 address, by the start.
 
 
 ## Keyword `network`
@@ -528,6 +530,10 @@ node on the segment of a `lan` network, and the prefix length of the segment.
 
 This keyword used to hold the address of the network, in dotted notation. A
 value that is still an address is obsolete, reported and ignored.
+
+The name is the one of a `network#<name>` section of the cluster
+configuration, or of a network object, `system/network/<name>`, which an
+object of another namespace names when its `share` admits the namespace.
 
 
 ## Keyword `optional`
@@ -1212,6 +1218,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 

@@ -15,6 +15,7 @@
 **Supported keywords:**
 
 - access
+- array
 - blocking_post_provision
 - blocking_post_start
 - blocking_post_stop
@@ -92,6 +93,26 @@ The access mode of the disk.
 * `rox` is Read Only Many
 
 Setting `rwx` or `rox` will activate acquire shared locks.
+
+
+## Keyword `array`
+
+	required:    false
+	scopable:    false
+	group:       access
+	rbac:        This driver group requires the root grant.
+
+**Example:**
+
+	array=ns1/array/ceph1
+
+**Description:**
+
+The ceph array whose cluster holds the image, by path, as a rados pool resting
+on it writes it: the rbd commands reach the monitors of the array as its
+client, with its keyring, and not the ceph configuration of the node, nor
+the keyring and the config keywords, which are then left unset. The array
+is one of the namespace of the object, or one whose share admits it.
 
 
 ## Keyword `blocking_post_provision`
@@ -980,6 +1001,13 @@ The minimum delay between two restart tentatives on the resource.
 If `true`, try to acquire a type-5 (write exclusive, registrant only) scsi3
 persistent reservation on every path to every disk used by this resource.
 
+The disks are the scsi and multipath disks among the devices of the
+resource. A device made on disks, as a logical volume, a md, a loop device
+or a partition, is not reserved, nor is a filesystem of no device or a
+network one: the resource making such a device reserves its disks, as the
+`disk.vg` of a logical volume. A resource with none of its devices a disk
+reserves nothing, and starts.
+
 Existing reservations are preempted to not block service failover.
 
 If the `start` was not legitimate the data are still protected from being
@@ -1166,6 +1194,10 @@ Some tags can influence the driver behaviour:
 * `noaction`
 
   Skip any state changing action on the resource and imply `optional=true`.
+  The resource holds nothing, as the address of an ip or the mount point of
+  a filesystem, so another object can name it. Adding the tag to a resource
+  up on a node is refused while it holds a value there no other object
+  holds: stop it before, the object no longer stopping it once tagged.
 
 * `nostatus`
 
